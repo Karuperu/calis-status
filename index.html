@@ -159,24 +159,6 @@
       flex-direction: column;
       gap: 14px;
     }
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
-    .kpi-value { font-size: 24px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
-    .kpi-value.accent { color: var(--primary); }
-    .kpi-value.done { color: var(--success); }
-    .kpi-value.shipped { color: #0c7da8; }
-    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
     .workspace-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -292,7 +274,6 @@
     @media (max-width: 820px) {
       .topbar { padding: 12px 14px; }
       .workspace { padding: 12px 12px 36px; }
-      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .brand-fullname { display: none; }
       .batch-progress-wrap { width: 100%; justify-content: space-between; }
       .progress-bar { flex: 1; }
@@ -345,29 +326,6 @@
     </header>
 
     <main class="workspace">
-      <section class="summary-strip">
-        <div class="kpi-card">
-          <div class="kpi-label">전체 진행률</div>
-          <div id="kpiProgress" class="kpi-value accent">0%</div>
-          <div id="kpiProgressSub" class="kpi-sub">0 / 0대 (출고+완료)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">출고</div>
-          <div id="kpiShipped" class="kpi-value shipped">0</div>
-          <div id="kpiShippedSub" class="kpi-sub">CRZ-OUT 기준</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">완료</div>
-          <div id="kpiComplete" class="kpi-value done">0</div>
-          <div class="kpi-sub">성적서(Cert) 발급 완료</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">진행 중</div>
-          <div id="kpiRemaining" class="kpi-value">0</div>
-          <div class="kpi-sub">성적서·출고 대기 장비</div>
-        </div>
-      </section>
-
       <section class="workspace-card toolbar">
         <input id="searchInput" type="search" class="search-input" placeholder="배치명, S/N, 모델, 성적서 번호 검색...">
         <div class="mode-switch" role="tablist" aria-label="상태 필터">
@@ -540,15 +498,8 @@
 
     function render() {
       if (!snapshotData) return;
-      const summary = snapshotData.summary;
 
       $('metaText').textContent = `게시 시각: ${formatTime(snapshotData.generatedAt)} · 마스터 동기화: ${formatTime(snapshotData.lastSyncedAt)}`;
-      $('kpiProgress').textContent = `${summary.progressPercent}%`;
-      $('kpiProgressSub').textContent = `${summary.doneEquipment} / ${summary.totalEquipment}대 (출고+완료)`;
-      $('kpiShipped').textContent = String(summary.shippedEquipment);
-      $('kpiShippedSub').textContent = `전체 출고 배치 ${summary.shippedBatches}개`;
-      $('kpiComplete').textContent = String(summary.completeEquipment);
-      $('kpiRemaining').textContent = String(summary.progressEquipment);
 
       const q = $('searchInput').value.trim().toLowerCase();
       const batches = snapshotData.batches.filter((b) => {
