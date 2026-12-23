@@ -238,6 +238,9 @@
     .badge-shipped { background: var(--primary-soft); color: #0c7da8; }
     .badge-complete { background: var(--success-soft); color: var(--success); }
     .badge-progress { background: var(--warning-soft); color: var(--warning); }
+    .badge-fail { background: var(--danger-soft); color: var(--danger); }
+    .fail-ports { display: inline-flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .muted-cell { color: var(--muted); }
 
     .batch-progress-wrap { display: flex; align-items: center; gap: 10px; min-width: 220px; }
     .progress-bar { width: 120px; height: 8px; border-radius: 999px; background: #e6ebf2; overflow: hidden; display: flex; }
@@ -519,7 +522,7 @@
         if (!q) return true;
         if (String(b.batchName || '').toLowerCase().includes(q)) return true;
         return b.equipment.some((eq) =>
-          [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.note]
+          [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.note, ...(eq.finalTest?.failPorts || [])]
             .some((v) => String(v || '').toLowerCase().includes(q))
         );
       });
@@ -540,7 +543,7 @@
         const matchedEquipment = q
           ? b.equipment.filter((eq) =>
               String(b.batchName || '').toLowerCase().includes(q) ||
-              [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.note]
+              [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.note, ...(eq.finalTest?.failPorts || [])]
                 .some((v) => String(v || '').toLowerCase().includes(q))
             )
           : b.equipment;
@@ -548,6 +551,15 @@
         const rowsHtml = matchedEquipment.map((eq) => {
           const em = stateMeta(eq.state);
           const rowCls = eq.state === 'shipped' ? 'is-shipped' : eq.state === 'complete' ? 'is-complete' : '';
+          const ft = eq.finalTest;
+          let failPortHtml = '<span class="muted-cell">-</span>';
+          if (ft && Array.isArray(ft.failPorts) && ft.failPorts.length > 0) {
+            const tip = escapeHtml(`FAIL ${ft.failCount || ft.failPorts.length}건${ft.testedAt ? ' · ' + ft.testedAt : ''}`);
+            failPortHtml = `<span class="fail-ports" title="${tip}">${ft.failPorts.map((p) => `<span class="badge badge-fail">${escapeHtml(p)}</span>`).join('')}</span>`;
+          } else if (ft && (ft.passCount > 0 || ft.failCount === 0)) {
+            const tip = escapeHtml(`PASS ${ft.passCount || 0}건${ft.testedAt ? ' · ' + ft.testedAt : ''}`);
+            failPortHtml = `<span class="badge badge-complete" title="${tip}">PASS</span>`;
+          }
           return `
             <tr class="${rowCls}">
               <td class="sn-cell">${escapeHtml(eq.sn)}</td>
@@ -556,6 +568,7 @@
               <td>${escapeHtml(eq.crzIn || '-')}</td>
               <td>${escapeHtml(eq.crzOut || '-')}</td>
               <td><span class="badge ${em.cls}">${em.label}</span></td>
+              <td>${failPortHtml}</td>
               <td>${escapeHtml(eq.certNumber || '-')}</td>
               <td>${escapeHtml(eq.calDate || '-')}</td>
               <td>${escapeHtml(eq.note || '-')}</td>
@@ -593,12 +606,13 @@
                       <th>입고일</th>
                       <th>출고일</th>
                       <th>상태</th>
+                      <th>FAIL 포트</th>
                       <th>성적서 번호</th>
                       <th>교정일</th>
                       <th>비고</th>
                     </tr>
                   </thead>
-                  <tbody>${rowsHtml || '<tr><td colspan="9">장비 없음</td></tr>'}</tbody>
+                  <tbody>${rowsHtml || '<tr><td colspan="10">장비 없음</td></tr>'}</tbody>
                 </table>
               </div>
             </div>
