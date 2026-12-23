@@ -338,7 +338,7 @@
 
       <section id="batchList" class="batch-list"></section>
 
-      <p class="footer-note">CALIS (Crezon Cal Lab Integrated System) · 상태 기준: 출고(CRZ-OUT 우선) → 완료(Cert 있음) → 진행 중</p>
+      <p class="footer-note">CALIS (Crezon Cal Lab Integrated System) · 상태 기준: 출고(CRZ-OUT 도래) → 완료(출고 예정 또는 Cert 있음) → 진행 중</p>
     </main>
   </div>
 
@@ -410,9 +410,21 @@
     }
 
     // Derive state directly so both v1 and v2 snapshots render identically:
-    // crzOut (출고) > certNumber (완료) > 진행 중
-    function getEquipmentState(eq) {
-      if (String(eq?.crzOut || '').trim()) return 'shipped';
+    // crzOut <= today -> 출고, crzOut > today or certNumber -> 완료, else -> 진행 중
+    function getLocalYmd() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getEquipmentState(eq, todayYmd = getLocalYmd()) {
+      const crzOut = String(eq?.crzOut || '').trim().slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(crzOut)) {
+        return crzOut <= todayYmd ? 'shipped' : 'complete';
+      }
+      if (crzOut) return 'shipped';
       if (String(eq?.certNumber || '').trim()) return 'complete';
       return 'progress';
     }
