@@ -27,12 +27,9 @@
       --radius: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html,
-    body {
+    html, body {
       margin: 0;
       padding: 0;
       font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -42,15 +39,8 @@
       min-height: 100vh;
     }
 
-    button,
-    input,
-    select {
-      font: inherit;
-    }
-
-    input[type='checkbox'] {
-      accent-color: var(--primary);
-    }
+    button, input, select { font: inherit; }
+    input[type='checkbox'] { accent-color: var(--primary); }
 
     button {
       cursor: pointer;
@@ -64,29 +54,12 @@
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       white-space: nowrap;
     }
+    button:hover:not(:disabled) { background: #f0f4fa; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.primary:hover:not(:disabled) { background: var(--primary-hover); }
 
-    button:hover:not(:disabled) {
-      background: #f0f4fa;
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    button.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    button.primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     /* Topbar (CALIS style) */
     .topbar {
@@ -102,54 +75,13 @@
       top: 0;
       z-index: 40;
     }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-block {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand-logo {
-      height: 30px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .brand-fullname {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-    }
-
-    .sync-meta {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-block { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-logo { height: 30px; width: auto; object-fit: contain; display: block; }
+    .brand-fullname { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+    .sync-meta { margin: 0; font-size: 12px; color: var(--muted); }
+    .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .icon-action-btn {
       display: inline-flex;
@@ -160,15 +92,8 @@
       padding: 0;
       flex-shrink: 0;
     }
-
-    @keyframes iconSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .icon-action-btn.is-spinning svg {
-      animation: iconSpin 0.8s linear infinite;
-    }
+    @keyframes iconSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .icon-action-btn.is-spinning svg { animation: iconSpin 0.8s linear infinite; }
 
     /* Lock screen */
     .lock-wrap {
@@ -178,7 +103,6 @@
       justify-content: center;
       padding: 20px;
     }
-
     .lock-card {
       width: 100%;
       max-width: 420px;
@@ -188,7 +112,6 @@
       padding: 28px 26px;
       box-shadow: 0 10px 30px rgba(21, 27, 38, 0.06);
     }
-
     .lock-head {
       display: flex;
       flex-direction: column;
@@ -197,41 +120,12 @@
       margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
+    .lock-eyebrow { font-size: 11px; letter-spacing: 0.08em; font-weight: 700; color: var(--primary); text-transform: uppercase; }
+    .lock-logo { height: 32px; width: auto; object-fit: contain; align-self: flex-start; }
+    .lock-sub { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
 
-    .lock-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
-
-    .lock-logo {
-      height: 32px;
-      width: auto;
-      object-fit: contain;
-      align-self: flex-start;
-    }
-
-    .lock-sub {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
     .field input {
       width: 100%;
       padding: 10px 12px;
@@ -242,28 +136,9 @@
       font-size: 14px;
       outline: none;
     }
-
-    .field input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 151, 203, 0.14);
-    }
-
-    .remember {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 12px 0 18px;
-      font-size: 13px;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .btn-block {
-      width: 100%;
-      padding: 11px 16px;
-      font-size: 14px;
-    }
-
+    .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 151, 203, 0.14); }
+    .remember { display: flex; align-items: center; gap: 8px; margin: 12px 0 18px; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .btn-block { width: 100%; padding: 11px 16px; font-size: 14px; }
     .error-msg {
       margin-top: 12px;
       padding: 10px 12px;
@@ -284,47 +159,23 @@
       flex-direction: column;
       gap: 14px;
     }
-
     .summary-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
-
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 16px;
     }
-
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .kpi-value.accent {
-      color: var(--primary);
-    }
-
-    .kpi-value.done {
-      color: var(--success);
-    }
-
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 24px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-value.done { color: var(--success); }
+    .kpi-value.shipped { color: #0c7da8; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
     .workspace-card {
       background: var(--surface);
@@ -332,15 +183,7 @@
       border-radius: var(--radius);
       padding: 12px 14px;
     }
-
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .search-input {
       flex: 1 1 260px;
       min-width: 180px;
@@ -352,12 +195,7 @@
       font-size: 13px;
       outline: none;
     }
-
-    .search-input:focus {
-      background: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 151, 203, 0.12);
-    }
+    .search-input:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 151, 203, 0.12); }
 
     .mode-switch {
       display: inline-flex;
@@ -367,7 +205,6 @@
       gap: 3px;
       flex-wrap: wrap;
     }
-
     .pill {
       padding: 6px 12px;
       border-radius: 7px;
@@ -378,31 +215,16 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .pill:hover:not(.active) { background: rgba(255, 255, 255, 0.65); color: var(--text); }
+    .pill.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 
-    .pill:hover:not(.active) {
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--text);
-    }
-
-    .pill.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
-
-    .batch-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .batch-list { display: flex; flex-direction: column; gap: 10px; }
     .batch-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
     }
-
     .batch-head {
       width: 100%;
       border: 0;
@@ -417,31 +239,10 @@
       text-align: left;
       flex-wrap: wrap;
     }
-
-    .batch-head:hover {
-      background: #f8fafc;
-    }
-
-    .batch-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 180px;
-      flex: 1 1 240px;
-    }
-
-    .batch-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .batch-dates {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-      font-weight: 500;
-    }
+    .batch-head:hover { background: #f8fafc; }
+    .batch-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 180px; flex: 1 1 240px; }
+    .batch-name { font-size: 15px; font-weight: 700; color: var(--text); }
+    .batch-dates { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
 
     .badge {
       display: inline-flex;
@@ -452,127 +253,30 @@
       font-weight: 700;
       white-space: nowrap;
     }
+    .badge-shipped { background: var(--primary-soft); color: #0c7da8; }
+    .badge-complete { background: var(--success-soft); color: var(--success); }
+    .badge-progress { background: var(--warning-soft); color: var(--warning); }
 
-    .badge-complete {
-      background: var(--success-soft);
-      color: var(--success);
-    }
+    .batch-progress-wrap { display: flex; align-items: center; gap: 10px; min-width: 220px; }
+    .progress-bar { width: 120px; height: 8px; border-radius: 999px; background: #e6ebf2; overflow: hidden; display: flex; }
+    .progress-fill-shipped { height: 100%; background: var(--primary); transition: width 0.2s ease; }
+    .progress-fill-complete { height: 100%; background: var(--success); transition: width 0.2s ease; }
+    .progress-text { font-size: 13px; font-weight: 700; min-width: 82px; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+    .chevron { font-size: 11px; color: var(--muted); transition: transform 0.15s ease; }
+    .batch-card.open .chevron { transform: rotate(180deg); }
 
-    .badge-checkout {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    .badge-checkin {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .badge-neutral {
-      background: #f0f3f7;
-      color: var(--muted);
-    }
-
-    .batch-progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 210px;
-    }
-
-    .progress-bar {
-      width: 120px;
-      height: 8px;
-      border-radius: 999px;
-      background: #e6ebf2;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.2s ease;
-    }
-
-    .progress-fill.done {
-      background: var(--success);
-    }
-
-    .progress-text {
-      font-size: 13px;
-      font-weight: 700;
-      min-width: 78px;
-      text-align: right;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .chevron {
-      font-size: 11px;
-      color: var(--muted);
-      transition: transform 0.15s ease;
-    }
-
-    .batch-card.open .chevron {
-      transform: rotate(180deg);
-    }
-
-    .batch-body {
-      border-top: 1px solid var(--border);
-      background: #fff;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 740px;
-      font-size: 13px;
-    }
-
-    th,
-    td {
-      padding: 9px 12px;
-      border-bottom: 1px solid #edf1f6;
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    th {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      background: #f6f8fb;
-      border-bottom: 1px solid var(--border);
-    }
-
-    tbody tr:hover {
-      background: #f9fbfd;
-    }
-
-    tbody tr.is-checked {
-      background: #f4fcf7;
-    }
-
-    tbody tr.is-checked:hover {
-      background: #ebf9f1;
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .sn-cell {
-      font-weight: 700;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
+    .batch-body { border-top: 1px solid var(--border); background: #fff; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 740px; font-size: 13px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid #edf1f6; text-align: left; white-space: nowrap; }
+    th { font-size: 12px; font-weight: 700; color: var(--muted); background: #f6f8fb; border-bottom: 1px solid var(--border); }
+    tbody tr:hover { background: #f9fbfd; }
+    tbody tr.is-shipped { background: #f2fafe; }
+    tbody tr.is-shipped:hover { background: #e7f6fc; }
+    tbody tr.is-complete { background: #f4fcf7; }
+    tbody tr.is-complete:hover { background: #ebf9f1; }
+    tr:last-child td { border-bottom: 0; }
+    .sn-cell { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 
     .empty {
       background: var(--surface);
@@ -583,34 +287,15 @@
       color: var(--muted);
       font-size: 14px;
     }
-
-    .footer-note {
-      margin-top: 8px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .footer-note { margin-top: 8px; text-align: center; font-size: 11px; color: var(--muted); }
 
     @media (max-width: 820px) {
-      .topbar {
-        padding: 12px 14px;
-      }
-      .workspace {
-        padding: 12px 12px 36px;
-      }
-      .summary-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .brand-fullname {
-        display: none;
-      }
-      .batch-progress-wrap {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .progress-bar {
-        flex: 1;
-      }
+      .topbar { padding: 12px 14px; }
+      .workspace { padding: 12px 12px 36px; }
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brand-fullname { display: none; }
+      .batch-progress-wrap { width: 100%; justify-content: space-between; }
+      .progress-bar { flex: 1; }
     }
   </style>
 </head>
@@ -662,24 +347,24 @@
     <main class="workspace">
       <section class="summary-strip">
         <div class="kpi-card">
-          <div class="kpi-label">전체 입고 진행률</div>
+          <div class="kpi-label">전체 진행률</div>
           <div id="kpiProgress" class="kpi-value accent">0%</div>
-          <div id="kpiProgressSub" class="kpi-sub">0 / 0대</div>
+          <div id="kpiProgressSub" class="kpi-sub">0 / 0대 (출고+완료)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">전체 배치</div>
-          <div id="kpiBatches" class="kpi-value">0</div>
-          <div id="kpiCompleteSub" class="kpi-sub">완료 0개</div>
+          <div class="kpi-label">출고</div>
+          <div id="kpiShipped" class="kpi-value shipped">0</div>
+          <div id="kpiShippedSub" class="kpi-sub">CRZ-OUT 기준</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">입고 완료 장비</div>
-          <div id="kpiChecked" class="kpi-value done">0</div>
-          <div class="kpi-sub">체크인 완료 기준</div>
+          <div class="kpi-label">완료</div>
+          <div id="kpiComplete" class="kpi-value done">0</div>
+          <div class="kpi-sub">성적서(Cert) 발급 완료</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">남은 장비</div>
+          <div class="kpi-label">진행 중</div>
           <div id="kpiRemaining" class="kpi-value">0</div>
-          <div class="kpi-sub">미체크인 장비</div>
+          <div class="kpi-sub">성적서·출고 대기 장비</div>
         </div>
       </section>
 
@@ -687,15 +372,15 @@
         <input id="searchInput" type="search" class="search-input" placeholder="배치명, S/N, 모델, 성적서 번호 검색...">
         <div class="mode-switch" role="tablist" aria-label="상태 필터">
           <button type="button" class="pill active" data-filter="all">전체</button>
-          <button type="button" class="pill" data-filter="checkin">입고 중</button>
-          <button type="button" class="pill" data-filter="checkout">출고 대기</button>
+          <button type="button" class="pill" data-filter="progress">진행 중</button>
           <button type="button" class="pill" data-filter="complete">완료</button>
+          <button type="button" class="pill" data-filter="shipped">출고</button>
         </div>
       </section>
 
       <section id="batchList" class="batch-list"></section>
 
-      <p class="footer-note">CALIS (Crezon Cal Lab Integrated System) · 암호는 서버로 전송되지 않으며 브라우저 내에서만 복호화됩니다.</p>
+      <p class="footer-note">CALIS (Crezon Cal Lab Integrated System) · 상태 기준: 출고(CRZ-OUT 우선) → 완료(Cert 있음) → 진행 중</p>
     </main>
   </div>
 
@@ -721,13 +406,7 @@
       }
       const enc = new TextEncoder();
       const dec = new TextDecoder();
-      const keyMaterial = await crypto.subtle.importKey(
-        'raw',
-        enc.encode(passphrase),
-        'PBKDF2',
-        false,
-        ['deriveKey']
-      );
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
       const key = await crypto.subtle.deriveKey(
         {
           name: 'PBKDF2',
@@ -772,10 +451,18 @@
         .replace(/"/g, '&quot;');
     }
 
-    function statusMeta(status) {
-      if (status === 'complete') return { label: '완료', cls: 'badge-complete' };
-      if (status === 'checkout') return { label: '출고 대기', cls: 'badge-checkout' };
-      return { label: '입고 중', cls: 'badge-checkin' };
+    // Derive state directly so both v1 and v2 snapshots render identically:
+    // crzOut (출고) > certNumber (완료) > 진행 중
+    function getEquipmentState(eq) {
+      if (String(eq?.crzOut || '').trim()) return 'shipped';
+      if (String(eq?.certNumber || '').trim()) return 'complete';
+      return 'progress';
+    }
+
+    function stateMeta(state) {
+      if (state === 'shipped') return { label: '출고', cls: 'badge-shipped' };
+      if (state === 'complete') return { label: '완료', cls: 'badge-complete' };
+      return { label: '진행 중', cls: 'badge-progress' };
     }
 
     function formatTime(iso) {
@@ -785,28 +472,91 @@
       return d.toLocaleString('ko-KR');
     }
 
+    function normalizeSnapshot(raw) {
+      let totalEq = 0;
+      let shippedEq = 0;
+      let completeEq = 0;
+      let progressEq = 0;
+      let shippedBatches = 0;
+      let completeBatches = 0;
+
+      const batches = (raw?.batches || []).map((b) => {
+        const equipment = (b.equipment || []).map((eq) => ({
+          ...eq,
+          note: eq.note ?? eq.status ?? '',
+          state: getEquipmentState(eq)
+        }));
+        const totalCount = equipment.length;
+        const shippedCount = equipment.filter((e) => e.state === 'shipped').length;
+        const completeCount = equipment.filter((e) => e.state === 'complete').length;
+        const progressCount = equipment.filter((e) => e.state === 'progress').length;
+        const doneCount = shippedCount + completeCount;
+        const progressPercent = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+        let status = 'progress';
+        if (totalCount > 0 && shippedCount === totalCount) {
+          status = 'shipped';
+          shippedBatches += 1;
+        } else if (totalCount > 0 && doneCount === totalCount) {
+          status = 'complete';
+          completeBatches += 1;
+        }
+
+        totalEq += totalCount;
+        shippedEq += shippedCount;
+        completeEq += completeCount;
+        progressEq += progressCount;
+
+        return {
+          ...b,
+          equipment,
+          totalCount,
+          shippedCount,
+          completeCount,
+          progressCount,
+          doneCount,
+          progressPercent,
+          status
+        };
+      });
+
+      return {
+        generatedAt: raw?.generatedAt || '',
+        lastSyncedAt: raw?.lastSyncedAt || '',
+        summary: {
+          totalBatches: batches.length,
+          shippedBatches,
+          completeBatches,
+          totalEquipment: totalEq,
+          shippedEquipment: shippedEq,
+          completeEquipment: completeEq,
+          progressEquipment: progressEq,
+          doneEquipment: shippedEq + completeEq,
+          progressPercent: totalEq > 0 ? Math.round(((shippedEq + completeEq) / totalEq) * 100) : 0
+        },
+        batches
+      };
+    }
+
     function render() {
       if (!snapshotData) return;
-      const summary = snapshotData.summary || {};
-      const totalEq = Number(summary.totalEquipment || 0);
-      const checkedEq = Number(summary.checkedInEquipment || 0);
-      const pct = totalEq > 0 ? Math.round((checkedEq / totalEq) * 100) : 0;
+      const summary = snapshotData.summary;
 
       $('metaText').textContent = `게시 시각: ${formatTime(snapshotData.generatedAt)} · 마스터 동기화: ${formatTime(snapshotData.lastSyncedAt)}`;
-      $('kpiProgress').textContent = `${pct}%`;
-      $('kpiProgressSub').textContent = `${checkedEq} / ${totalEq}대`;
-      $('kpiBatches').textContent = String(summary.totalBatches || 0);
-      $('kpiCompleteSub').textContent = `완료 ${summary.completeBatches || 0}개`;
-      $('kpiChecked').textContent = String(checkedEq);
-      $('kpiRemaining').textContent = String(Math.max(0, totalEq - checkedEq));
+      $('kpiProgress').textContent = `${summary.progressPercent}%`;
+      $('kpiProgressSub').textContent = `${summary.doneEquipment} / ${summary.totalEquipment}대 (출고+완료)`;
+      $('kpiShipped').textContent = String(summary.shippedEquipment);
+      $('kpiShippedSub').textContent = `전체 출고 배치 ${summary.shippedBatches}개`;
+      $('kpiComplete').textContent = String(summary.completeEquipment);
+      $('kpiRemaining').textContent = String(summary.progressEquipment);
 
       const q = $('searchInput').value.trim().toLowerCase();
-      const batches = (snapshotData.batches || []).filter((b) => {
+      const batches = snapshotData.batches.filter((b) => {
         if (activeFilter !== 'all' && b.status !== activeFilter) return false;
         if (!q) return true;
         if (String(b.batchName || '').toLowerCase().includes(q)) return true;
-        return (b.equipment || []).some((eq) =>
-          [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.status]
+        return b.equipment.some((eq) =>
+          [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.note]
             .some((v) => String(v || '').toLowerCase().includes(q))
         );
       });
@@ -818,32 +568,37 @@
       }
 
       listEl.innerHTML = batches.map((b) => {
-        const sm = statusMeta(b.status);
+        const sm = stateMeta(b.status);
         const isOpen = openBatches.has(b.batchKey) || Boolean(q);
         const dates = (b.crzInDates || []).slice(0, 3).join(', ');
+        const shippedPct = b.totalCount > 0 ? (b.shippedCount / b.totalCount) * 100 : 0;
+        const completePct = b.totalCount > 0 ? (b.completeCount / b.totalCount) * 100 : 0;
+
         const matchedEquipment = q
-          ? (b.equipment || []).filter((eq) =>
+          ? b.equipment.filter((eq) =>
               String(b.batchName || '').toLowerCase().includes(q) ||
-              [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.status]
+              [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.note]
                 .some((v) => String(v || '').toLowerCase().includes(q))
             )
-          : (b.equipment || []);
+          : b.equipment;
 
-        const rowsHtml = matchedEquipment.map((eq) => `
-          <tr class="${eq.checkedIn ? 'is-checked' : ''}">
-            <td class="sn-cell">${escapeHtml(eq.sn)}</td>
-            <td>${escapeHtml(eq.model || '-')}</td>
-            <td>${escapeHtml(eq.type || '-')}</td>
-            <td>${escapeHtml(eq.crzIn || '-')}</td>
-            <td>${escapeHtml(eq.crzOut || '-')}</td>
-            <td>${eq.checkedIn
-              ? '<span class="badge badge-complete">입고 완료</span>'
-              : '<span class="badge badge-neutral">미입고</span>'}</td>
-            <td>${escapeHtml(eq.certNumber || '-')}</td>
-            <td>${escapeHtml(eq.calDate || '-')}</td>
-            <td>${escapeHtml(eq.status || '-')}</td>
-          </tr>
-        `).join('');
+        const rowsHtml = matchedEquipment.map((eq) => {
+          const em = stateMeta(eq.state);
+          const rowCls = eq.state === 'shipped' ? 'is-shipped' : eq.state === 'complete' ? 'is-complete' : '';
+          return `
+            <tr class="${rowCls}">
+              <td class="sn-cell">${escapeHtml(eq.sn)}</td>
+              <td>${escapeHtml(eq.model || '-')}</td>
+              <td>${escapeHtml(eq.type || '-')}</td>
+              <td>${escapeHtml(eq.crzIn || '-')}</td>
+              <td>${escapeHtml(eq.crzOut || '-')}</td>
+              <td><span class="badge ${em.cls}">${em.label}</span></td>
+              <td>${escapeHtml(eq.certNumber || '-')}</td>
+              <td>${escapeHtml(eq.calDate || '-')}</td>
+              <td>${escapeHtml(eq.note || '-')}</td>
+            </tr>
+          `;
+        }).join('');
 
         return `
           <article class="batch-card ${isOpen ? 'open' : ''}" data-key="${escapeHtml(b.batchKey)}">
@@ -856,10 +611,11 @@
                 </div>
               </div>
               <div class="batch-progress-wrap">
-                <div class="progress-bar">
-                  <div class="progress-fill ${b.progressPercent === 100 ? 'done' : ''}" style="width:${Number(b.progressPercent || 0)}%"></div>
+                <div class="progress-bar" title="파랑: 출고 ${b.shippedCount}대 / 초록: 완료 ${b.completeCount}대">
+                  <div class="progress-fill-shipped" style="width:${shippedPct}%"></div>
+                  <div class="progress-fill-complete" style="width:${completePct}%"></div>
                 </div>
-                <span class="progress-text">${b.checkedInCount}/${b.totalCount} (${b.progressPercent}%)</span>
+                <span class="progress-text">${b.doneCount}/${b.totalCount} (${b.progressPercent}%)</span>
                 <span class="chevron">▼</span>
               </div>
             </button>
@@ -873,10 +629,10 @@
                       <th>구분</th>
                       <th>입고일</th>
                       <th>출고일</th>
-                      <th>체크인</th>
+                      <th>상태</th>
                       <th>성적서 번호</th>
                       <th>교정일</th>
-                      <th>상태</th>
+                      <th>비고</th>
                     </tr>
                   </thead>
                   <tbody>${rowsHtml || '<tr><td colspan="9">장비 없음</td></tr>'}</tbody>
@@ -907,9 +663,9 @@
       btn.disabled = true;
       btn.textContent = '복호화 중...';
       try {
-        const data = await fetchAndDecrypt(passphrase);
+        const raw = await fetchAndDecrypt(passphrase);
         currentPassphrase = passphrase;
-        snapshotData = data;
+        snapshotData = normalizeSnapshot(raw);
         if (remember) localStorage.setItem(STORAGE_KEY, passphrase);
         else localStorage.removeItem(STORAGE_KEY);
         $('lockScreen').classList.add('hidden');
@@ -935,7 +691,8 @@
       btn.disabled = true;
       btn.classList.add('is-spinning');
       try {
-        snapshotData = await fetchAndDecrypt(currentPassphrase);
+        const raw = await fetchAndDecrypt(currentPassphrase);
+        snapshotData = normalizeSnapshot(raw);
         render();
       } catch (err) {
         alert(err?.message || '새로고침 실패');
