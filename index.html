@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CALIS 진행 현황판</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --slate: #475569;
+      --slate-soft: #f1f5f9;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    .lock-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .lock-desc {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-size: 14px;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .error-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fef2f2;
+      color: var(--danger);
+      font-size: 13px;
+      border: 1px solid #fecaca;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-left h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .topbar-meta {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .batch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .batch-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .batch-head {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+    .batch-head:hover { background: #f8fafc; }
+    .batch-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+      flex: 1 1 220px;
+    }
+    .batch-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .batch-dates {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-complete { background: var(--green-soft); color: var(--green); }
+    .badge-checkout { background: var(--amber-soft); color: var(--amber); }
+    .badge-checkin { background: var(--primary-soft); color: var(--primary); }
+    .badge-neutral { background: var(--slate-soft); color: var(--slate); }
+
+    .batch-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+    }
+    .progress-bar {
+      width: 110px;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+    .progress-fill.done { background: var(--green); }
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 72px;
+      text-align: right;
+      color: var(--slate);
+    }
+    .chevron {
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+    }
+    .batch-card.open .chevron { transform: rotate(180deg); }
+
+    .batch-body {
+      border-top: 1px solid var(--line);
+      background: #fcfdff;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #eef2f7;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .empty {
+      background: var(--card);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 780px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .batch-progress-wrap { width: 100%; justify-content: space-between; }
+      .progress-bar { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <section id="lockScreen" class="lock-wrap">
+    <div class="lock-card">
+      <div class="brand">
+        <div class="brand-badge">CAL</div>
+        <div>
+          <h1>CALIS 진행 현황판</h1>
+          <p>읽기 전용 · 종단간 암호화 (AES-256-GCM)</p>
+        </div>
+      </div>
+      <p class="lock-desc">데이터는 암호화된 상태로 저장되어 있습니다. 열람 암호를 입력하면 브라우저 안에서만 복호화되어 표시됩니다.</p>
+      <form id="unlockForm">
+        <div class="field">
+          <label for="passphraseInput">열람 암호</label>
+          <input id="passphraseInput" type="password" autocomplete="current-password" placeholder="암호를 입력하세요" required>
+        </div>
+        <label class="remember">
+          <input id="rememberChk" type="checkbox">
+          <span>이 기기 브라우저에 암호 기억하기</span>
+        </label>
+        <button id="unlockBtn" type="submit" class="btn btn-primary">현황판 열기</button>
+      </form>
+      <div id="lockError" class="error-msg hidden"></div>
+    </div>
+  </section>
+
+  <main id="appScreen" class="app hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-badge">CAL</div>
+        <div>
+          <h1>CALIS 진행 현황판</h1>
+          <p id="metaText" class="topbar-meta">불러오는 중...</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshBtn" type="button" class="btn">새로고침</button>
+        <button id="lockBtn" type="button" class="btn">잠금</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">전체 입고 진행률</div>
+        <div id="kpiProgress" class="kpi-value">0%</div>
+        <div id="kpiProgressSub" class="kpi-sub">0 / 0대</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">전체 배치</div>
+        <div id="kpiBatches" class="kpi-value">0</div>
+        <div id="kpiCompleteSub" class="kpi-sub">완료 0개</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">입고 완료 장비</div>
+        <div id="kpiChecked" class="kpi-value">0</div>
+        <div class="kpi-sub">체크인 완료 기준</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">남은 장비</div>
+        <div id="kpiRemaining" class="kpi-value">0</div>
+        <div class="kpi-sub">미체크인 장비</div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" class="search-input" placeholder="배치명, S/N, 모델, 성적서 번호 검색...">
+      <div class="filter-pills">
+        <button type="button" class="pill active" data-filter="all">전체</button>
+        <button type="button" class="pill" data-filter="checkin">입고 중</button>
+        <button type="button" class="pill" data-filter="checkout">출고 대기</button>
+        <button type="button" class="pill" data-filter="complete">완료</button>
+      </div>
+    </section>
+
+    <section id="batchList" class="batch-list"></section>
+
+    <p class="footer-note">CALIS Read-Only Encrypted Status Viewer · 암호는 서버로 전송되지 않으며 브라우저 내에서만 복호화됩니다.</p>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'calis_status_passphrase_v1';
+    let currentPassphrase = '';
+    let snapshotData = null;
+    let activeFilter = 'all';
+    const openBatches = new Set();
+
+    const $ = (id) => document.getElementById(id);
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decryptEnvelope(envelope, passphrase) {
+      if (!envelope || envelope.v !== 1 || envelope.alg !== 'AES-256-GCM') {
+        throw new Error('지원하지 않는 암호화 파일 형식입니다.');
+      }
+      const enc = new TextEncoder();
+      const dec = new TextDecoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(passphrase),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      const key = await crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: b64ToBytes(envelope.salt),
+          iterations: Number(envelope.iter) || 200000,
+          hash: 'SHA-256'
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBytes(envelope.iv) },
+        key,
+        b64ToBytes(envelope.ct)
+      );
+      return JSON.parse(dec.decode(plainBuf));
+    }
+
+    async function fetchAndDecrypt(passphrase) {
+      const res = await fetch(`./status.enc.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (res.status === 404) {
+        throw new Error('아직 게시된 현황 데이터가 없습니다. CALIS 설정에서 [지금 게시]를 먼저 실행해 주세요.');
+      }
+      if (!res.ok) {
+        throw new Error(`현황 데이터를 불러오지 못했습니다. (HTTP ${res.status})`);
+      }
+      const envelope = await res.json();
+      try {
+        return await decryptEnvelope(envelope, passphrase);
+      } catch {
+        throw new Error('암호가 일치하지 않거나 데이터가 손상되었습니다.');
+      }
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function statusMeta(status) {
+      if (status === 'complete') return { label: '완료', cls: 'badge-complete' };
+      if (status === 'checkout') return { label: '출고 대기', cls: 'badge-checkout' };
+      return { label: '입고 중', cls: 'badge-checkin' };
+    }
+
+    function formatTime(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString('ko-KR');
+    }
+
+    function render() {
+      if (!snapshotData) return;
+      const summary = snapshotData.summary || {};
+      const totalEq = Number(summary.totalEquipment || 0);
+      const checkedEq = Number(summary.checkedInEquipment || 0);
+      const pct = totalEq > 0 ? Math.round((checkedEq / totalEq) * 100) : 0;
+
+      $('metaText').textContent = `게시 시각: ${formatTime(snapshotData.generatedAt)} · 마스터 동기화: ${formatTime(snapshotData.lastSyncedAt)}`;
+      $('kpiProgress').textContent = `${pct}%`;
+      $('kpiProgressSub').textContent = `${checkedEq} / ${totalEq}대`;
+      $('kpiBatches').textContent = String(summary.totalBatches || 0);
+      $('kpiCompleteSub').textContent = `완료 ${summary.completeBatches || 0}개`;
+      $('kpiChecked').textContent = String(checkedEq);
+      $('kpiRemaining').textContent = String(Math.max(0, totalEq - checkedEq));
+
+      const q = $('searchInput').value.trim().toLowerCase();
+      const batches = (snapshotData.batches || []).filter((b) => {
+        if (activeFilter !== 'all' && b.status !== activeFilter) return false;
+        if (!q) return true;
+        if (String(b.batchName || '').toLowerCase().includes(q)) return true;
+        return (b.equipment || []).some((eq) =>
+          [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.status]
+            .some((v) => String(v || '').toLowerCase().includes(q))
+        );
+      });
+
+      const listEl = $('batchList');
+      if (batches.length === 0) {
+        listEl.innerHTML = '<div class="empty">조건에 맞는 배치 또는 장비가 없습니다.</div>';
+        return;
+      }
+
+      listEl.innerHTML = batches.map((b) => {
+        const sm = statusMeta(b.status);
+        const isOpen = openBatches.has(b.batchKey) || Boolean(q);
+        const dates = (b.crzInDates || []).slice(0, 3).join(', ');
+        const matchedEquipment = q
+          ? (b.equipment || []).filter((eq) =>
+              String(b.batchName || '').toLowerCase().includes(q) ||
+              [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.status]
+                .some((v) => String(v || '').toLowerCase().includes(q))
+            )
+          : (b.equipment || []);
+
+        const rowsHtml = matchedEquipment.map((eq) => `
+          <tr>
+            <td><strong>${escapeHtml(eq.sn)}</strong></td>
+            <td>${escapeHtml(eq.model || '-')}</td>
+            <td>${escapeHtml(eq.type || '-')}</td>
+            <td>${escapeHtml(eq.crzIn || '-')}</td>
+            <td>${escapeHtml(eq.crzOut || '-')}</td>
+            <td>${eq.checkedIn
+              ? '<span class="badge badge-complete">입고 완료</span>'
+              : '<span class="badge badge-neutral">미입고</span>'}</td>
+            <td>${escapeHtml(eq.certNumber || '-')}</td>
+            <td>${escapeHtml(eq.calDate || '-')}</td>
+            <td>${escapeHtml(eq.status || '-')}</td>
+          </tr>
+        `).join('');
+
+        return `
+          <article class="batch-card ${isOpen ? 'open' : ''}" data-key="${escapeHtml(b.batchKey)}">
+            <button type="button" class="batch-head">
+              <div class="batch-title-wrap">
+                <span class="badge ${sm.cls}">${sm.label}</span>
+                <div>
+                  <div class="batch-name">${escapeHtml(b.batchName)}</div>
+                  <div class="batch-dates">${dates ? `입고일: ${escapeHtml(dates)}` : '입고일 정보 없음'}</div>
+                </div>
+              </div>
+              <div class="batch-progress-wrap">
+                <div class="progress-bar">
+                  <div class="progress-fill ${b.progressPercent === 100 ? 'done' : ''}" style="width:${Number(b.progressPercent || 0)}%"></div>
+                </div>
+                <span class="progress-text">${b.checkedInCount}/${b.totalCount} (${b.progressPercent}%)</span>
+                <span class="chevron">▼</span>
+              </div>
+            </button>
+            <div class="batch-body ${isOpen ? '' : 'hidden'}">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>S/N</th>
+                      <th>모델</th>
+                      <th>구분</th>
+                      <th>입고일</th>
+                      <th>출고일</th>
+                      <th>체크인</th>
+                      <th>성적서 번호</th>
+                      <th>교정일</th>
+                      <th>상태</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml || '<tr><td colspan="9">장비 없음</td></tr>'}</tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.batch-head').forEach((btn) => {
+        btn.onclick = () => {
+          const card = btn.closest('.batch-card');
+          const key = card?.dataset?.key;
+          if (!key) return;
+          if (openBatches.has(key)) openBatches.delete(key);
+          else openBatches.add(key);
+          card.classList.toggle('open');
+          card.querySelector('.batch-body')?.classList.toggle('hidden');
+        };
+      });
+    }
+
+    async function unlockWith(passphrase, remember) {
+      const btn = $('unlockBtn');
+      const errEl = $('lockError');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = '복호화 중...';
+      try {
+        const data = await fetchAndDecrypt(passphrase);
+        currentPassphrase = passphrase;
+        snapshotData = data;
+        if (remember) localStorage.setItem(STORAGE_KEY, passphrase);
+        else localStorage.removeItem(STORAGE_KEY);
+        $('lockScreen').classList.add('hidden');
+        $('appScreen').classList.remove('hidden');
+        render();
+      } catch (err) {
+        errEl.textContent = err?.message || '오류가 발생했습니다.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '현황판 열기';
+      }
+    }
+
+    $('unlockForm').onsubmit = (e) => {
+      e.preventDefault();
+      unlockWith($('passphraseInput').value, $('rememberChk').checked);
+    };
+
+    $('refreshBtn').onclick = async () => {
+      if (!currentPassphrase) return;
+      const btn = $('refreshBtn');
+      btn.disabled = true;
+      btn.textContent = '갱신 중...';
+      try {
+        snapshotData = await fetchAndDecrypt(currentPassphrase);
+        render();
+      } catch (err) {
+        alert(err?.message || '새로고침 실패');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '새로고침';
+      }
+    };
+
+    $('lockBtn').onclick = () => {
+      currentPassphrase = '';
+      snapshotData = null;
+      localStorage.removeItem(STORAGE_KEY);
+      $('passphraseInput').value = '';
+      $('rememberChk').checked = false;
+      $('appScreen').classList.add('hidden');
+      $('lockScreen').classList.remove('hidden');
+    };
+
+    $('searchInput').oninput = () => render();
+
+    document.querySelectorAll('.pill').forEach((pill) => {
+      pill.onclick = () => {
+        document.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeFilter = pill.dataset.filter || 'all';
+        render();
+      };
+    });
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      $('rememberChk').checked = true;
+      $('passphraseInput').value = saved;
+      unlockWith(saved, true);
+    }
+  </script>
+</body>
+</html>
