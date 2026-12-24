@@ -239,6 +239,10 @@
     .badge-complete { background: var(--success-soft); color: var(--success); }
     .badge-progress { background: var(--warning-soft); color: var(--warning); }
     .badge-fail { background: var(--danger-soft); color: var(--danger); }
+    .badge-fesw-fail { background: #fff1e6; color: #c2410c; }
+    .fail-groups { display: flex; flex-direction: column; gap: 3px; }
+    .fail-group-row { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .fail-group-label { font-size: 10px; font-weight: 800; color: var(--muted); min-width: 34px; letter-spacing: 0.02em; }
     .fail-ports { display: inline-flex; gap: 4px; flex-wrap: wrap; align-items: center; }
     .muted-cell { color: var(--muted); }
 
@@ -522,8 +526,16 @@
         if (!q) return true;
         if (String(b.batchName || '').toLowerCase().includes(q)) return true;
         return b.equipment.some((eq) =>
-          [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.note, ...(eq.finalTest?.failPorts || [])]
-            .some((v) => String(v || '').toLowerCase().includes(q))
+          [
+            eq.sn,
+            eq.model,
+            eq.type,
+            eq.account,
+            eq.certNumber,
+            eq.note,
+            ...(eq.finalTest?.failPorts || []),
+            ...(eq.fesw?.failPorts || [])
+          ].some((v) => String(v || '').toLowerCase().includes(q))
         );
       });
 
@@ -543,23 +555,39 @@
         const matchedEquipment = q
           ? b.equipment.filter((eq) =>
               String(b.batchName || '').toLowerCase().includes(q) ||
-              [eq.sn, eq.model, eq.type, eq.account, eq.certNumber, eq.note, ...(eq.finalTest?.failPorts || [])]
-                .some((v) => String(v || '').toLowerCase().includes(q))
+              [
+                eq.sn,
+                eq.model,
+                eq.type,
+                eq.account,
+                eq.certNumber,
+                eq.note,
+                ...(eq.finalTest?.failPorts || []),
+                ...(eq.fesw?.failPorts || [])
+              ].some((v) => String(v || '').toLowerCase().includes(q))
             )
           : b.equipment;
+
+        const renderTestRow = (label, data, failCls) => {
+          if (!data) return '';
+          if (Array.isArray(data.failPorts) && data.failPorts.length > 0) {
+            const tip = escapeHtml(`${label} FAIL ${data.failCount || data.failPorts.length}건${data.testedAt ? ' · ' + data.testedAt : ''}`);
+            return `<div class="fail-group-row" title="${tip}"><span class="fail-group-label">${label}</span><span class="fail-ports">${data.failPorts.map((p) => `<span class="badge ${failCls}">${escapeHtml(p)}</span>`).join('')}</span></div>`;
+          }
+          const tip = escapeHtml(`${label} PASS ${data.passCount || 0}건${data.testedAt ? ' · ' + data.testedAt : ''}`);
+          return `<div class="fail-group-row" title="${tip}"><span class="fail-group-label">${label}</span><span class="badge badge-complete">PASS</span></div>`;
+        };
 
         const rowsHtml = matchedEquipment.map((eq) => {
           const em = stateMeta(eq.state);
           const rowCls = eq.state === 'shipped' ? 'is-shipped' : eq.state === 'complete' ? 'is-complete' : '';
-          const ft = eq.finalTest;
-          let failPortHtml = '<span class="muted-cell">-</span>';
-          if (ft && Array.isArray(ft.failPorts) && ft.failPorts.length > 0) {
-            const tip = escapeHtml(`FAIL ${ft.failCount || ft.failPorts.length}건${ft.testedAt ? ' · ' + ft.testedAt : ''}`);
-            failPortHtml = `<span class="fail-ports" title="${tip}">${ft.failPorts.map((p) => `<span class="badge badge-fail">${escapeHtml(p)}</span>`).join('')}</span>`;
-          } else if (ft && (ft.passCount > 0 || ft.failCount === 0)) {
-            const tip = escapeHtml(`PASS ${ft.passCount || 0}건${ft.testedAt ? ' · ' + ft.testedAt : ''}`);
-            failPortHtml = `<span class="badge badge-complete" title="${tip}">PASS</span>`;
-          }
+          const parts = [
+            renderTestRow('FINAL', eq.finalTest, 'badge-fail'),
+            renderTestRow('FESW', eq.fesw, 'badge-fesw-fail')
+          ].filter(Boolean);
+          const failPortHtml = parts.length
+            ? `<div class="fail-groups">${parts.join('')}</div>`
+            : '<span class="muted-cell">-</span>';
           return `
             <tr class="${rowCls}">
               <td class="sn-cell">${escapeHtml(eq.sn)}</td>
