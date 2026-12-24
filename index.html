@@ -604,7 +604,7 @@
           const rowCls = eq.state === 'shipped' ? 'is-shipped' : eq.state === 'complete' ? 'is-complete' : '';
           const parts = [
             renderTestRow('FINAL', eq.finalTest, 'badge-fail'),
-            renderTestRow('FESW', eq.fesw, 'badge-fesw-fail')
+            renderTestRow('FESW', eq.fesw, 'badge-fail')
           ].filter(Boolean);
           const failPortHtml = parts.length
             ? `<div class="fail-groups">${parts.join('')}</div>`
