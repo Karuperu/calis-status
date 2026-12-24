@@ -241,9 +241,9 @@
     .badge-fail { background: var(--danger-soft); color: var(--danger); }
     .badge-fesw-fail { background: #fff1e6; color: #c2410c; }
     .fail-groups { display: flex; flex-direction: column; gap: 3px; }
-    .fail-group-row { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .fail-group-label { font-size: 10px; font-weight: 800; color: var(--muted); min-width: 34px; letter-spacing: 0.02em; }
-    .fail-ports { display: inline-flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .fail-group-row { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; white-space: nowrap; }
+    .fail-group-label { font-size: 10px; font-weight: 800; color: var(--muted); min-width: 34px; letter-spacing: 0.02em; flex-shrink: 0; }
+    .fail-ports { display: inline-flex; gap: 4px; flex-wrap: nowrap; align-items: center; white-space: nowrap; }
     .muted-cell { color: var(--muted); }
 
     .batch-progress-wrap { display: flex; align-items: center; gap: 10px; min-width: 220px; }
@@ -593,14 +593,10 @@
         };
 
         const renderTestRow = (label, data, failCls) => {
-          if (!data) return '';
-          if (Array.isArray(data.failPorts) && data.failPorts.length > 0) {
-            const displayPorts = collapsePorts(label, data.failPorts);
-            const tip = escapeHtml(`${label} FAIL ${data.failCount || displayPorts.length}건${data.testedAt ? ' · ' + data.testedAt : ''}`);
-            return `<div class="fail-group-row" title="${tip}"><span class="fail-group-label">${label}</span><span class="fail-ports">${displayPorts.map((p) => `<span class="badge ${failCls}">${escapeHtml(p)}</span>`).join('')}</span></div>`;
-          }
-          const tip = escapeHtml(`${label} PASS ${data.passCount || 0}건${data.testedAt ? ' · ' + data.testedAt : ''}`);
-          return `<div class="fail-group-row" title="${tip}"><span class="fail-group-label">${label}</span><span class="badge badge-complete">PASS</span></div>`;
+          if (!data || !Array.isArray(data.failPorts) || data.failPorts.length === 0) return '';
+          const displayPorts = collapsePorts(label, data.failPorts);
+          const tip = escapeHtml(`${label} FAIL ${data.failCount || displayPorts.length}건${data.testedAt ? ' · ' + data.testedAt : ''}`);
+          return `<div class="fail-group-row" title="${tip}"><span class="fail-group-label">${label}</span><span class="fail-ports">${displayPorts.map((p) => `<span class="badge ${failCls}">${escapeHtml(p)}</span>`).join('')}</span></div>`;
         };
 
         const rowsHtml = matchedEquipment.map((eq) => {
