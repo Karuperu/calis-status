@@ -568,11 +568,36 @@
             )
           : b.equipment;
 
+        const collapsePorts = (label, ports) => {
+          const set = new Set(ports || []);
+          if (label === 'FINAL') {
+            const all = ['RF1A', 'RF2A', 'RF3A', 'RF4A'];
+            if (all.every((p) => set.has(p))) {
+              all.forEach((p) => set.delete(p));
+              set.add('RF2');
+            }
+          } else if (label === 'FESW') {
+            const rf2All = ['RF2→RF1A', 'RF2→RF2A', 'RF2→RF3A', 'RF2→RF4A'];
+            if (rf2All.every((p) => set.has(p))) {
+              rf2All.forEach((p) => set.delete(p));
+              set.add('RF2');
+            }
+            const rf1All = ['RF1→RF1A', 'RF1→RF2A', 'RF1→RF3A', 'RF1→RF4A'];
+            if (rf1All.every((p) => set.has(p))) {
+              rf1All.forEach((p) => set.delete(p));
+              set.delete('RF1→RF5A');
+              set.add('RF1');
+            }
+          }
+          return Array.from(set).sort();
+        };
+
         const renderTestRow = (label, data, failCls) => {
           if (!data) return '';
           if (Array.isArray(data.failPorts) && data.failPorts.length > 0) {
-            const tip = escapeHtml(`${label} FAIL ${data.failCount || data.failPorts.length}건${data.testedAt ? ' · ' + data.testedAt : ''}`);
-            return `<div class="fail-group-row" title="${tip}"><span class="fail-group-label">${label}</span><span class="fail-ports">${data.failPorts.map((p) => `<span class="badge ${failCls}">${escapeHtml(p)}</span>`).join('')}</span></div>`;
+            const displayPorts = collapsePorts(label, data.failPorts);
+            const tip = escapeHtml(`${label} FAIL ${data.failCount || displayPorts.length}건${data.testedAt ? ' · ' + data.testedAt : ''}`);
+            return `<div class="fail-group-row" title="${tip}"><span class="fail-group-label">${label}</span><span class="fail-ports">${displayPorts.map((p) => `<span class="badge ${failCls}">${escapeHtml(p)}</span>`).join('')}</span></div>`;
           }
           const tip = escapeHtml(`${label} PASS ${data.passCount || 0}건${data.testedAt ? ' · ' + data.testedAt : ''}`);
           return `<div class="fail-group-row" title="${tip}"><span class="fail-group-label">${label}</span><span class="badge badge-complete">PASS</span></div>`;
