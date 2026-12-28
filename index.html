@@ -588,6 +588,15 @@
               set.delete('RF1→RF5A');
               set.add('RF1');
             }
+            for (const target of ['RF1A', 'RF2A', 'RF3A', 'RF4A']) {
+              const p1 = `RF1→${target}`;
+              const p2 = `RF2→${target}`;
+              if (set.has(p1) && set.has(p2)) {
+                set.delete(p1);
+                set.delete(p2);
+                set.add(target);
+              }
+            }
           }
           return Array.from(set).sort();
         };
